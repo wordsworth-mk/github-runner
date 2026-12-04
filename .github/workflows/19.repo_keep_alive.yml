@@ -8,7 +8,7 @@
 #   1. 往 main 推一个空提交，刷新仓库活跃时间，让 60 天计时器永远走不到头；
 #   2. 扫描并重新启用任何处于 disabled_inactivity 状态的 workflow（自愈，双保险）。
 
-name: 00. 💓 repo_keep_alive
+name: 19. 💓 repo_keep_alive
 
 on:
   # 手动触发

@@ -1,4 +1,4 @@
-name: 19. 🟢 app_action_test
+name: 06. 🟢 app_action_test
 
 on:
   # 该事件可以通过 API 触发
