@@ -220,7 +220,7 @@ jobs:
           key: ${{ env.pythonLocation }}-${{ hashFiles('mypy/requirements.txt') }}
 
       - name: 缓存 apt 包
-        if: ${{ ! inputs.SIMPLE_RUN }}
+        if: ${{ ! inputs.SIMPLE_RUN && inputs.DEPENDENT_BINARY != '' }}
         continue-on-error: true
         uses: awalsh128/cache-apt-pkgs-action@latest
         with:
@@ -229,7 +229,7 @@ jobs:
 
       - name: 安装依赖程序
         uses: ConorMacBride/install-package@v1.1.0
-        if: ${{ ! inputs.SIMPLE_RUN && steps.cache.outputs.cache-hit != 'true' }}
+        if: ${{ ! inputs.SIMPLE_RUN && inputs.DEPENDENT_BINARY != '' && steps.cache.outputs.cache-hit != 'true' }}
         with:
           apt: ${{ inputs.DEPENDENT_BINARY }}
           choco: ${{ inputs.DEPENDENT_BINARY }}
